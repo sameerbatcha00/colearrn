@@ -1,7 +1,24 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import BrandLogo from './BrandLogo';
 
 const Footer = () => {
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  const handleSectionLink = (e, hash) => {
+    e.preventDefault();
+    if (location.pathname !== '/') {
+      navigate('/');
+      setTimeout(() => {
+        const el = document.querySelector(hash);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }, 120);
+      return;
+    }
+    const el = document.querySelector(hash);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  };
+
   return (
     <footer className="public-footer">
       <div className="container">
@@ -17,10 +34,10 @@ const Footer = () => {
           <div className="footer-col">
             <h4>Navigation</h4>
             <div className="footer-links">
-              <a href="#home">Home</a>
-              <a href="#features">Features</a>
-              <a href="#how-it-works">How It Works</a>
-              <a href="#about">About CoLearn</a>
+              <a href="#home" onClick={(e) => handleSectionLink(e, '#home')}>Home</a>
+              <a href="#features" onClick={(e) => handleSectionLink(e, '#features')}>Features</a>
+              <a href="#how-it-works" onClick={(e) => handleSectionLink(e, '#how-it-works')}>How It Works</a>
+              <a href="#about" onClick={(e) => handleSectionLink(e, '#about')}>About CoLearn</a>
             </div>
           </div>
 

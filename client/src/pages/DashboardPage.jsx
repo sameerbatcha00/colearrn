@@ -44,6 +44,7 @@ const DashboardPage = () => {
   const { student, refreshProfile } = useAuth();
   const navigate = useNavigate();
   const [fetching, setFetching] = useState(false);
+  const [showAllChecklist, setShowAllChecklist] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -234,6 +235,8 @@ const DashboardPage = () => {
                       fontSize: 13,
                       boxShadow: 'var(--shadow-md)',
                     }}
+                    labelStyle={{ color: 'var(--text-main)', fontWeight: 600 }}
+                    itemStyle={{ color: 'var(--text-main)' }}
                   />
                   <Bar dataKey="Technical" fill="#5145E5" radius={[6, 6, 0, 0]} maxBarSize={42} />
                   <Bar dataKey="Non-Technical" fill="#8B5CF6" radius={[6, 6, 0, 0]} maxBarSize={42} />
@@ -267,7 +270,10 @@ const DashboardPage = () => {
             <ProgressIndicator percentage={completion.percentage} size={132} strokeWidth={11} />
 
             <div className="checklist">
-              {completion.checklist.slice(0, 5).map((item) => (
+              {[...completion.checklist]
+                .sort((a, b) => Number(a.completed) - Number(b.completed))
+                .slice(0, showAllChecklist ? completion.checklist.length : 5)
+                .map((item) => (
                 <Link key={item.key} to={item.route} className="checklist-item">
                   <span className="checklist-left">
                     {item.completed ? (
@@ -289,6 +295,18 @@ const DashboardPage = () => {
                   </span>
                 </Link>
               ))}
+              {completion.checklist.length > 5 && (
+                <button
+                  type="button"
+                  className="btn btn-ghost btn-sm"
+                  style={{ width: '100%' }}
+                  onClick={() => setShowAllChecklist((prev) => !prev)}
+                >
+                  {showAllChecklist
+                    ? 'Show fewer items'
+                    : `View all ${completion.checklist.length} checklist items`}
+                </button>
+              )}
               {completion.percentage < 100 && (
                 <Link
                   to="/profile/edit"
@@ -342,6 +360,8 @@ const DashboardPage = () => {
                         borderRadius: 8,
                         fontSize: 12,
                       }}
+                      labelStyle={{ color: 'var(--text-main)', fontWeight: 600 }}
+                      itemStyle={{ color: 'var(--text-main)' }}
                     />
                   </PieChart>
                 </ResponsiveContainer>

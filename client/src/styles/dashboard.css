@@ -1238,4 +1238,51 @@
   .profile-info-grid {
     grid-template-columns: 1fr;
   }
+
+  .skills-tabs {
+    display: flex;
+    width: 100%;
+  }
+
+  .skills-tab {
+    flex: 1;
+    justify-content: center;
+    padding: 8px 10px;
+    font-size: 0.8rem;
+  }
+
+  .toolbar-left {
+    width: 100%;
+  }
+
+  .search-box {
+    max-width: 100%;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .sticky-save-bar {
+    bottom: 12px;
+    padding: 12px 14px;
+  }
+}
+
+@media (max-width: 420px) {
+  .topbar-welcome {
+    font-size: 0.85rem;
+    max-width: 120px;
+  }
+
+  .topbar-right {
+    gap: 6px;
+  }
+
+  .btn-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
 }

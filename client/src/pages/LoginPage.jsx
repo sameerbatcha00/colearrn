@@ -233,6 +233,9 @@ const LoginPage = () => {
             <div>
               <strong style={{ color: 'var(--text-main)' }}>Demo Student:</strong>{' '}
               aarav.sharma@colearn.edu
+              <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: 2 }}>
+                Password: <code>Password@123</code>
+              </div>
             </div>
             <button type="button" className="btn btn-soft btn-sm" onClick={fillDemoAccount}>
               Auto-fill

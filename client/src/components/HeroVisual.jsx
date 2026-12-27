@@ -40,7 +40,7 @@ const HeroVisual = () => {
           </div>
           <span className="badge badge-primary">
             <Sparkles size={11} />
-            Module 1
+            Live Preview
           </span>
         </div>
 

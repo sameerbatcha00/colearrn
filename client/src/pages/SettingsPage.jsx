@@ -149,6 +149,7 @@ const SettingsPage = () => {
               onChange={(e) => handleTogglePreference('profileVisibility', e.target.value)}
             >
               <option value="college">College Community</option>
+              <option value="public">Public</option>
               <option value="private">Private (Only Me)</option>
             </select>
           </div>

@@ -694,11 +694,13 @@
   }
 
   .visual-float-top {
-    right: 0;
+    right: 12px;
+    top: -10px;
   }
 
   .visual-float-bottom {
-    left: 0;
+    left: 12px;
+    bottom: -10px;
   }
 }
 
@@ -729,6 +731,11 @@
 
   .cta-banner {
     padding: 36px 22px;
+  }
+
+  .hero-visual {
+    min-height: auto;
+    padding: 8px 0;
   }
 
   .visual-float-card {

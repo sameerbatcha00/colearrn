@@ -1,15 +1,18 @@
+import { useId } from 'react';
+
 const ProgressIndicator = ({
   percentage = 0,
   size = 136,
   strokeWidth = 11,
   label = 'Complete',
 }) => {
+  const reactId = useId();
   const safePercent = Math.max(0, Math.min(100, Math.round(percentage)));
   const radius = (size - strokeWidth) / 2;
   const circumference = 2 * Math.PI * radius;
   const offset = circumference - (safePercent / 100) * circumference;
 
-  const gradientId = `colearn-ring-${size}`;
+  const gradientId = `colearn-ring-${reactId.replace(/[:]/g, '')}`;
   const isComplete = safePercent === 100;
 
   return (

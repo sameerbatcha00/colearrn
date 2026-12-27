@@ -59,9 +59,12 @@ const SkillsManagerView = ({
   }, [api, toast]);
 
   useEffect(() => {
-    const q = searchParams.get('q');
-    if (q) setSearchTerm(q);
-  }, [searchParams]);
+    setSearchTerm(searchParams.get('q') || '');
+    setProficiencyFilter('All');
+    setFormOpen(false);
+    setEditingSkill(null);
+    setDeleteTarget(null);
+  }, [type, searchParams]);
 
   const filteredSkills = useMemo(() => {
     const query = debouncedSearch.trim().toLowerCase();
@@ -236,16 +239,31 @@ const SkillsManagerView = ({
           onAction={openAddModal}
         />
       ) : filteredSkills.length === 0 ? (
-        <EmptyState
-          icon={Search}
-          title="No matching skills found"
-          description="Try clearing your search query or switching the proficiency level filter."
-          actionLabel="Clear Filters"
-          onAction={() => {
-            setSearchTerm('');
-            setProficiencyFilter('All');
-          }}
-        />
+        <div>
+          <EmptyState
+            icon={Search}
+            title="No matching skills found"
+            description="Try clearing your search query or switching the proficiency level filter."
+            actionLabel="Clear Filters"
+            onAction={() => {
+              setSearchTerm('');
+              setProficiencyFilter('All');
+            }}
+          />
+          {searchTerm.trim() && (
+            <div style={{ textAlign: 'center', marginTop: 12 }}>
+              <Link
+                to={`${type === 'technical' ? '/skills/non-technical' : '/skills/technical'}?q=${encodeURIComponent(
+                  searchTerm.trim()
+                )}`}
+                className="btn btn-soft btn-sm"
+              >
+                Search &ldquo;{searchTerm.trim()}&rdquo; in{' '}
+                {type === 'technical' ? 'Non-Technical' : 'Technical'} Skills
+              </Link>
+            </div>
+          )}
+        </div>
       ) : (
         <div className="skills-grid">
           <AnimatePresence>

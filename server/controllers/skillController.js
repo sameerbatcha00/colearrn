@@ -1,3 +1,4 @@
+const mongoose = require('mongoose');
 const Student = require('../models/Student');
 const { sanitizeStudent, appendActivity } = require('../utils/profileMetrics');
 
@@ -72,6 +73,12 @@ const createSkillHandlers = (fieldName, label, activityCategory) => {
   const updateSkill = async (req, res, next) => {
     try {
       const { skillId } = req.params;
+      if (!mongoose.Types.ObjectId.isValid(skillId)) {
+        return res.status(400).json({
+          success: false,
+          message: `Invalid ${label.toLowerCase()} ID format.`,
+        });
+      }
       const { skillName, category, proficiencyLevel } = req.sanitized;
 
       const student = await Student.findById(req.student._id);
@@ -125,6 +132,12 @@ const createSkillHandlers = (fieldName, label, activityCategory) => {
   const deleteSkill = async (req, res, next) => {
     try {
       const { skillId } = req.params;
+      if (!mongoose.Types.ObjectId.isValid(skillId)) {
+        return res.status(400).json({
+          success: false,
+          message: `Invalid ${label.toLowerCase()} ID format.`,
+        });
+      }
       const student = await Student.findById(req.student._id);
 
       if (!student) {

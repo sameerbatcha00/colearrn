@@ -1,10 +1,14 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { getInitials, getAvatarUrl } from '../utils/formatters';
 
 const Avatar = ({ src, name = '', size = 40, fontSize, className = '' }) => {
   const [imgError, setImgError] = useState(false);
   const url = getAvatarUrl(src);
   const computedFont = fontSize || `${Math.max(11, Math.round(size * 0.36))}px`;
+
+  useEffect(() => {
+    setImgError(false);
+  }, [src]);
 
   if (url && !imgError) {
     return (
